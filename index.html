@@ -87,6 +87,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button'),d=b?.da
  if(d.o){last=$('#home').scrollTop;location.hash='i'+d.o}else if('h' in d)location.hash='';else if(d.m){mood=d.m;drawMood(1)}else if(d.t){temp=d.t;drawMood(1)}else if(d.c)to(ITEMS.find(x=>x.cat==d.c).i);});
 /* الايباد عند الكاشير: بعد دقيقتين بدون لمس يرجع للبداية للزبون اللي بعده */
 const wake=()=>{clearTimeout(idle);if(innerWidth>=700)idle=setTimeout(()=>{last=0;mood='wake';temp='a';location.hash='';drawMood();view()},120000)};for(const v of ['pointerdown','scroll','keydown'])addEventListener(v,wake,{passive:true,capture:true});
-addEventListener('hashchange',view);drawMood();view();wake()}
+addEventListener('hashchange',view);drawMood();view();wake();
+/* شريط الجهاز فوق ياخذ لون الصفحة اللي تحته */
+const bar=()=>setTimeout(()=>{let e=document.elementFromPoint(innerWidth/2,2),c='';while(e&&(!c||c=='rgba(0, 0, 0, 0)')){c=getComputedStyle(e).backgroundColor;e=e.parentElement}if(c&&c!='rgba(0, 0, 0, 0)'){document.querySelector('meta[name=theme-color]').content=c;document.body.style.background=c}},450);for(const v of ['hashchange','click','pageshow','resize'])addEventListener(v,bar);document.addEventListener('visibilitychange',bar);bar()}
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
